@@ -228,8 +228,18 @@ test("TrackPlaybackPlugin draws directional arrows, dashed gaps, numbered stops,
     },
   };
 
+  const zoneHome = {
+    id: "zone.home",
+    tooltip: "Home",
+    config: { color: "#4CAF50", historyShowLines: false, historyShowDots: false },
+    historyManager: {
+      historyLayerGroup: new FakeLayerGroup(),
+      history: { entries },
+    },
+  };
+
   const card = {
-    entitiesRenderService: { entities: [entity] },
+    entitiesRenderService: { entities: [zoneHome, entity] },
     _isDarkMode: () => true,
   };
 

@@ -399,6 +399,8 @@ export default function (L, pluginBase, Logger) {
       const entities = this._card?.entitiesRenderService?.entities ?? [];
       return entities.filter((entity) => {
         if (!entity?.id) return false;
+        if (entity.id.startsWith("zone.")) return false;
+        if (entity.config?.historyShowLines === false) return false;
         if (this._entityFilterSet && !this._entityFilterSet.has(entity.id)) {
           return false;
         }
